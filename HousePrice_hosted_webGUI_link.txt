@@ -1,0 +1,6 @@
+Name: [Your Name]
+Matric Number: Eyoma Victor
+Machine Learning Algorithm Used: Random Forest Regressor
+Model persistence method used: Pickle
+Live URL of the hosted application: https://house-prediction-system-xwen.onrender.com
+GitHub repository link: https://github.com/victoreyoma/House-Prediction-System.git
