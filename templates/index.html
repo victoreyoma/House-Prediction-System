@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ddd; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #218838; }
+        .result { margin-top: 20px; padding: 15px; background-color: #e9ecef; border-left: 5px solid #28a745; text-align: center; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>House Price Prediction</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label>Overall Quality (1-10)</label>
+            <input type="number" name="OverallQual" min="1" max="10" required placeholder="e.g., 7">
+        </div>
+        <div class="form-group">
+            <label>Living Area (sq ft)</label>
+            <input type="number" name="GrLivArea" required placeholder="e.g., 1500">
+        </div>
+        <div class="form-group">
+            <label>Basement Area (sq ft)</label>
+            <input type="number" name="TotalBsmtSF" required placeholder="e.g., 800">
+        </div>
+        <div class="form-group">
+            <label>Garage Cars (Capacity)</label>
+            <input type="number" name="GarageCars" required placeholder="e.g., 2">
+        </div>
+        <div class="form-group">
+            <label>Full Bathrooms</label>
+            <input type="number" name="FullBath" required placeholder="e.g., 2">
+        </div>
+        <div class="form-group">
+            <label>Year Built</label>
+            <input type="number" name="YearBuilt" required placeholder="e.g., 2005">
+        </div>
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <strong>Estimated Price:</strong> <br> {{ prediction }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
